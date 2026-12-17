@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="box"><h2>Вход</h2>
+<form method="post">{% csrf_token %}{{ login_form.as_p }}<button name="login">Войти</button></form></div>
+<div class="box"><h2>Регистрация</h2>
+<form method="post">{% csrf_token %}{{ register_form.as_p }}<button name="register">Зарегистрироваться</button></form>
+<p>Королевства сначала создаются администратором в <a href="/admin/">админке</a>.</p></div>
+{% endblock %}

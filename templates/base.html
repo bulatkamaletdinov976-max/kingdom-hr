@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Кадровая служба королевства</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:35px auto;padding:0 18px;background:#f7f7f7;color:#222}
+.box{background:white;padding:20px;margin:15px 0;border:1px solid #ddd;border-radius:6px}
+input,select,button{padding:8px;margin:5px 0}button{cursor:pointer}a{color:#245b9e}
+.errorlist{color:#a00}.messages{color:#176b2c}
+</style></head>
+<body>
+<h1>Кадровая служба королевства</h1>
+{% if messages %}<ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+{% block content %}{% endblock %}
+</body></html>

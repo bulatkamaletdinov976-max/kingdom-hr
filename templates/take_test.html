@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="box"><h2>Испытание: {{ test.kingdom }}</h2>
+<form method="post">{% csrf_token %}
+{% for question in test.questions %}
+<p><b>{{ forloop.counter }}. {{ question.text }}</b></p>
+<label><input type="radio" name="q_{{ forloop.counter0 }}" value="true" required> Да</label>
+<label><input type="radio" name="q_{{ forloop.counter0 }}" value="false" required> Нет</label>
+{% endfor %}
+<button type="submit">Отправить ответы</button></form></div>
+{% endblock %}

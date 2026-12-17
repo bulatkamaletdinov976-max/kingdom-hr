@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load hr_tags %}{% block content %}
+<p>Королевство: <b>{{ kingdom.name }}</b></p><p>Зачислено подданных: {{ count }} из 3</p>
+<h2>Кандидаты, прошедшие испытание</h2>
+{% for attempt in candidates %}<div class="box">
+<b>{{ attempt.candidate.username }}</b> — {{ attempt.candidate.age }} лет<br>
+Результат: {% if attempt.passed %}успешно{% else %}неуспешно{% endif %}
+<h4>Ответы</h4>
+{% for question in attempt.test.questions %}
+<p>{{ question.text }} — ответ: {% if attempt.answers|get_item:forloop.counter0 %}Да{% else %}Нет{% endif %}</p>
+{% endfor %}
+{% if attempt.passed %}<form method="post" action="/enroll/{{ attempt.id }}/">{% csrf_token %}<button>Зачислить</button></form>{% endif %}
+</div>{% empty %}<p>Пока нет кандидатов.</p>{% endfor %}
+<p><a href="/logout/">Выйти</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>Кабинет подданного</h2>
+{% if enrollment %}<div class="box"><h3>Вы зачислены!</h3><p>Ваш король: {{ enrollment.king.username }}</p></div>
+{% else %}<div class="box"><h3>Вы пока не зачислены</h3>
+{% if attempt %}<p>Испытание уже пройдено. Результат: {% if attempt.passed %}успешно{% else %}неуспешно{% endif %}. Ожидайте решения короля.</p>
+{% elif test %}<p>Вам доступно испытание.</p><a href="/test/{{ test.id }}/">Пройти испытание</a>
+{% else %}<p>Для вашего королевства пока нет испытания.</p>{% endif %}
+</div>{% endif %}
+<p><a href="/logout/">Выйти</a></p>
+{% endblock %}
